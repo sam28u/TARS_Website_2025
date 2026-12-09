@@ -19,7 +19,8 @@ const Corousel = () => {
   const [error, setError] = useState(null);
 
   // This is the API route you specified
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+  const backendUrl =
+    process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
   const api_url = `${backendUrl}/api/latest`;
 
   // --- New useEffect for data fetching ---
@@ -48,8 +49,9 @@ const Corousel = () => {
 
         setCards(formattedData);
         setError(null);
-      } catch {
-        setError("Unable to load latest tech updates right now.");
+      } catch (err) {
+        console.error("Error fetching latest-in-tech:", err);
+        setError(err.message);
       } finally {
         setLoading(false);
       }

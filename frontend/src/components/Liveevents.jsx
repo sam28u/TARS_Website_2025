@@ -21,8 +21,8 @@ function LiveEvents() {
 
   // --- New useEffect for data fetching ---
   useEffect(() => {
-    // Assumes your API route is /api/live-events based on your model name
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+    const backendUrl =
+      process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
     const API_URL = `${backendUrl}/api/live-events`;
 
     const fetchEvents = async () => {
@@ -46,8 +46,9 @@ function LiveEvents() {
 
         setCards(formattedData);
         setError(null);
-      } catch {
-        setError("Unable to load live events right now.");
+      } catch (err) {
+        console.error("Error fetching live events:", err);
+        setError(err.message);
       } finally {
         setLoading(false);
       }

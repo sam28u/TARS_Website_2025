@@ -2,40 +2,12 @@ import React, { useRef, useEffect, useState } from "react";
 const teamimg = '/img(t).svg'; // fallback image
 import Link from 'next/link';
 // authorities
-const dkrout = '/team/dkrout.webp';
-const sridhar = '/team/sridhar.webp';
+const dkrout = '/team/dkrout.webp'
+const sridhar = '/team/sridhar.webp'
 // secretaries
-const sec = '/team/Abhay Pratap Singh.webp';
-const jsec1 = '/team/Pratyusha Satapathy.webp';
-const jsec2 = '/team/SnehalSubudhi.webp';
-// leads
-const sambhuPrasadVerma = '/team/sambhu.webp';
-const achyutShrimate = '/team/ac.webp';
-const ayushGupta = '/team/Ayush Gupta.webp';
-const rishalSwain = '/team/RishalSwain.webp';
-const prateekshyaSenapati = '/team/prateekshya.webp';
-const ranjaniMarappu = '/team/ranjani.webp';
-const swayamPragyanMallick = '/team/swayam.webp';
-const omPrakashSahu = '/team/OmmPrakashSahoo.webp';
-const harshYadav = '/team/Harsh Yadav.webp';
-// members
-const adityaMaurya = '/team/Aditya Maurya.webp';
-const asishAsok = '/team/Asish Asok.webp';
-const ayushKumarRout = '/team/Ayush Kumar Rout.webp';
-const pawanSharma = '/team/Pawan Sharma.webp';
-const prakash = '/team/Prakash.webp';
-const pratyush = '/team/Pratyush.webp';
-const preyam = '/team/Preyam.webp';
-const sahilSameep = '/team/SAHIL SAMEEP.webp';
-const saiShrutiJoshi = '/team/Sai Shruti Joshi.webp';
-const sajid = '/team/Sajid.webp';
-const satyamSubhamMohanty = '/team/Satyam Subham Mohanty.webp';
-const shresthGarg = '/team/Shresth Garg.webp';
-const smriti = '/team/Smriti.webp';
-const suhanChoudhary = '/team/Suhan Choudhary.webp';
-const sumanRoy = '/team/Suman Roy.webp';
-const yubrajSeth = '/team/yubraj seth.webp';
-
+const sec = '/team/Abhay Pratap Singh.webp'
+const jsec1 = '/team/Pratyusha Satapathy.webp'
+const jsec2 = '/team/SnehalSubudhi.webp'
 // Team data divided into sections
 const teamData = {
   authorities: [
@@ -43,38 +15,39 @@ const teamData = {
     { id: "2", name: "VENKATA SRIDHAR THATIPARTHI", role: "MENTOR", image: sridhar, about: "Deployment pro." },
   ],
   secretaries: [
-    { id: "3", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
-    { id: "4", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
-    { id: "5", name: "SNEHAL KUMAR SUBUDHI", role: "JOINT-SECRETARY", image: jsec2 },
+    { id: "4", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
+    { id: "5", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
+    { id: "6", name: "SNEHAL KUMAR SUBUDHI", role: "JOINT-SECRETARY", image: jsec2 },
   ],
   leads: [
-    { id: "6", name: "SAMBHU PRASAD VERMA", role: "TECHNICAL LEAD", image: sambhuPrasadVerma },
-    { id: "7", name: "ACHYUT SHRIMATE", role: "TECHNICAL LEAD", image: achyutShrimate },
-    { id: "8", name: "AYUSH GUPTA", role: "TREASURER", image: ayushGupta },
-    { id: "9", name: "RISHAL SWAIN", role: "CONTENT AND RESEARCH LEAD", image: rishalSwain },
-    { id: "10", name: "PRATEEKSHYA SENAPATI", role: "SPONSORSHIP LEAD", image: prateekshyaSenapati },
-    { id: "11", name: "RANJANI MARAPPU", role: "MARKETING AND OUTREACH LEAD", image: ranjaniMarappu },
-    { id: "12", name: "SWAYAM PRAGYAN MALLICK", role: "GRAPHICS LEAD", image: swayamPragyanMallick },
-    { id: "13", name: "OM PRAKASH SAHU", role: "MANAGEMENT LEAD", image: omPrakashSahu },
-    { id: "14", name: "HARSH YADAV", role: "MANAGEMENT LEAD", image: harshYadav },
+    { id: "7", name: "SAMBHU PRASAD VERMA", role: "TECHNICAL LEAD", image: "/team/sambhu.webp" },
+    { id: "8", name: "ACHYUT SHRIMATE", role: "TECHNICAL LEAD", image: "/team/ac.webp" },
+    { id: "9", name: "AYUSH GUPTA", role: "TREASURER", image: "/team/Ayush Gupta.webp" },
+    { id: "10", name: "RISHAL SWAIN", role: "CONTENT AND RESEARCH LEAD", image: "/team/RishalSwain.webp" },
+    { id: "11", name: "PRATEEKSHYA SENAPATI", role: "SPONSORSHIP LEAD", image: "/team/prateekshya.webp" },
+    { id: "12", name: "RANJANI MARAPPU", role: "MARKETING AND OUTREACH LEAD", image: "/team/ranjani.webp" },
+    { id: "13", name: "SWAYAM PRAGYAN MALLICK", role: "GRAPHICS LEAD", image: "/team/swayam.webp" },
+    { id: "14", name: "OM PRAKASH SAHU", role: "MANAGEMENT LEAD", image: "/team/OmmPrakashSahoo.webp" },
+    { id: "15", name: "HARSH YADAV", role: "MANAGEMENT LEAD", image: "/team/Harsh Yadav.webp" },
   ],
   members: [
-    { id: "15", name: "ADITYA MAURYA", role: "MEMBER", image: adityaMaurya },
-    { id: "16", name: "ASISH ASOK", role: "MEMBER", image: asishAsok },
-    { id: "17", name: "AYUSH KUMAR ROUT", role: "MEMBER", image: ayushKumarRout },
-    { id: "18", name: "PAWAN SHARMA", role: "MEMBER", image: pawanSharma },
-    { id: "19", name: "PRAKASH", role: "MEMBER", image: prakash },
-    { id: "20", name: "PRATYUSH", role: "MEMBER", image: pratyush },
-    { id: "21", name: "PREYAM", role: "MEMBER", image: preyam },
-    { id: "22", name: "SAHIL SAMEEP", role: "MEMBER", image: sahilSameep },
-    { id: "23", name: "SAI SHRUTI JOSHI", role: "MEMBER", image: saiShrutiJoshi },
-    { id: "24", name: "SAJID", role: "MEMBER", image: sajid },
-    { id: "25", name: "SATYAM SUBHAM MOHANTY", role: "MEMBER", image: satyamSubhamMohanty },
-    { id: "26", name: "SHRESTH GARG", role: "MEMBER", image: shresthGarg },
-    { id: "27", name: "SMRITI", role: "MEMBER", image: smriti },
-    { id: "28", name: "SUHAN CHOUDHARY", role: "MEMBER", image: suhanChoudhary },
-    { id: "29", name: "SUMAN ROY", role: "MEMBER", image: sumanRoy },
-    { id: "30", name: "YUBRAJ SETH", role: "MEMBER", image: yubrajSeth },
+    { id: "1", name: "ADITYA MAURYA", role: "MEMBER", image: "/team/Aditya Maurya.webp" },
+    { id: "2", name: "ASHISH SINGH", role: "MEMBER", image: "/team/Ashish Singh.webp" },
+    { id: "3", name: "AYUSH KUMAR ROUT", role: "MEMBER", image: "/team/Ayush Kumar Rout.webp" },
+    { id: "4", name: "PAWAN SHARMA", role: "MEMBER", image: "/team/Pawan Sharma.webp" },
+    { id: "5", name: "PRAKASH", role: "MEMBER", image: "/team/Prakash.webp" },
+    { id: "6", name: "PRATYUSH", role: "MEMBER", image: "/team/Pratyush.webp" },
+    { id: "7", name: "PREYAM", role: "MEMBER", image: "/team/Preyam.webp" },
+    { id: "8", name: "SAHIL SAMEEP", role: "MEMBER", image: "/team/SAHIL SAMEEP.webp" },
+    { id: "9", name: "SAI SHRUTI JOSHI", role: "MEMBER", image: "/team/Sai Shruti Joshi.webp" },
+    { id: "10", name: "SAJID", role: "MEMBER", image: "/team/Sajid.webp" },
+    { id: "11", name: "SATYAM SUBHAM MOHANTY", role: "MEMBER", image: "/team/Satyam Subham Mohanty.webp" },
+    { id: "12", name: "SHRESTH GARG", role: "MEMBER", image: "/team/Shresth Garg.webp" },
+    { id: "13", name: "SMRITI", role: "MEMBER", image: "/team/Smriti.webp" },
+    { id: "14", name: "SUHAN CHOUDHARY", role: "MEMBER", image: "/team/Suhan Choudhary.webp" },
+    { id: "15", name: "SUMAN ROY", role: "MEMBER", image: "/team/Suman Roy.webp" },
+    { id: "16", name: "YUBRAJ SETH", role: "MEMBER", image: "/team/yubraj seth.webp" },
+    { id: "17", name: "OJAS RAJ", role: "MEMBER", image: "/team/Ojas Raj.webp" },
   ],
 };
 
@@ -106,7 +79,7 @@ function TeamMember({ member }) {
                   ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}`}
     >
       {/* Circle Image */}
-      <div className="w-[20vw] h-[20vw] relative sm:w-[22vw] sm:h-[22vw] md:w-[16vw] md:h-[16vw] lg:w-[14vw] lg:h-[14vw] max-w-[12rem] max-h-[12rem] mb-4">
+      <div className="w-[20vw] h-[20vw] relative translate-y-3 sm:w-[22vw] sm:h-[22vw] md:w-[16vw] md:h-[16vw] lg:w-[14vw] lg:h-[14vw] max-w-[12rem] max-h-[12rem] mb-4">
         <img src={teamimg} className="h-full w-full" alt="" />
         {member.image && (
           <img
@@ -157,7 +130,7 @@ function FullTeam() {
     <div className="py-[2rem] container mx-auto w-[100%] px-[5vw] md:py-[5rem] bg-transparent text-white flex flex-col items-center justify-center">
       {/* Title and Back Link */}
       <div className="flex w-full mb-8 items-center justify-between">
-        <Link href="/" className="text-blue-400 hover:underline">← Back</Link>
+  <Link href="/" className="text-blue-400 hover:underline">← Back</Link>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center">
           Our Team
         </h1>
