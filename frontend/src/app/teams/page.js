@@ -19,6 +19,7 @@ const achyutShrimate = "/team/ac.webp";
 const ayushGupta = "/team/Ayush Gupta.webp";
 const rishalSwain = "/team/RishalSwain.webp";
 const prateekshyaSenapati = "/team/prateekshya.webp";
+const ranjaniMarappu = "/team/ranjani.webp";
 const swayamPragyanMallick = "/team/swayam.webp";
 const omPrakashSahu = "/team/OmmPrakashSahoo.webp";
 const harshYadav = "/team/Harsh Yadav.webp";
@@ -74,7 +75,7 @@ const teamData = {
     { id: "8", name: "AYUSH GUPTA", role: "TREASURER", image: ayushGupta },
     { id: "9", name: "RISHAL SWAIN", role: "CONTENT AND RESEARCH LEAD", image: rishalSwain },
     { id: "10", name: "PRATEEKSHYA SENAPATI", role: "SPONSORSHIP LEAD", image: prateekshyaSenapati },
-    { id: "11", name: "RANJANI MARAPPU", role: "MARKETING AND OUTREACH LEAD", image: null },
+    { id: "11", name: "RANJANI MARAPPU", role: "MARKETING AND OUTREACH LEAD", image: ranjaniMarappu },
     { id: "12", name: "SWAYAM PRAGYAN MALLICK", role: "GRAPHICS LEAD", image: swayamPragyanMallick },
     { id: "13", name: "OM PRAKASH SAHU", role: "MANAGEMENT LEAD", image: omPrakashSahu },
     { id: "14", name: "HARSH YADAV", role: "MANAGEMENT LEAD", image: harshYadav },

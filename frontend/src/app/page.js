@@ -35,17 +35,18 @@ const AnimatedSection = React.forwardRef(({ children }, ref) => {
       }
     );
 
-    if (targetRef.current) {
-      observer.observe(targetRef.current);
+    const el = targetRef.current;
+    if (el) {
+      observer.observe(el);
     }
 
     // Cleanup function to unobserve the element
     return () => {
-      if (targetRef.current) {
-        observer.unobserve(targetRef.current);
+      if (el) {
+        observer.unobserve(el);
       }
     };
-  }, [targetRef]);
+  }, []);
 
   return (
     <div

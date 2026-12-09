@@ -48,9 +48,8 @@ const Corousel = () => {
 
         setCards(formattedData);
         setError(null);
-      } catch (err) {
-        console.error("Error fetching latest-in-tech:", err);
-        setError(err.message);
+      } catch {
+        setError("Unable to load latest tech updates right now.");
       } finally {
         setLoading(false);
       }

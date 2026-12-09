@@ -46,9 +46,8 @@ function LiveEvents() {
 
         setCards(formattedData);
         setError(null);
-      } catch (err) {
-        console.error("Error fetching live events:", err);
-        setError(err.message);
+      } catch {
+        setError("Unable to load live events right now.");
       } finally {
         setLoading(false);
       }
