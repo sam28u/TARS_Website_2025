@@ -16,12 +16,10 @@ const PORT = process.env.PORT || 4000;
 app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-connectToDatabase(process.env.MONGODB_URI);
 
 async function start() {
-
-
   try {
+    await connectToDatabase(process.env.MONGODB_URI);
     // Health check
     app.get("/api/health", (req, res) =>
       res.json({ status: "ok", db: "connected" })

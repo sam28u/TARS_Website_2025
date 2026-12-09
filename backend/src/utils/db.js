@@ -1,9 +1,11 @@
-import mongoose from 'mongoose';
+const mongoose = require('mongoose');
 
-export async function connectToDatabase(mongoUri) {
+async function connectToDatabase(mongoUri) {
   if (!mongoUri) {
     throw new Error("MONGODB_URI not provided");
   }
   await mongoose.connect(mongoUri);
   console.log("Connected to MongoDB");
 }
+
+module.exports = { connectToDatabase };
