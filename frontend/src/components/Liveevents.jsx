@@ -21,8 +21,9 @@ function LiveEvents() {
 
   // --- New useEffect for data fetching ---
   useEffect(() => {
-    // Assumes your API route is /api/liveevents based on your model name
-    const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/live-events`;
+    // Assumes your API route is /api/live-events based on your model name
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+    const API_URL = `${backendUrl}/api/live-events`;
 
     const fetchEvents = async () => {
       try {

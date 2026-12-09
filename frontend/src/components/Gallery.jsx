@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 const large = "/large(lit).svg";
 const small = "/small(lit).svg";
 
@@ -9,8 +9,8 @@ const Gallery = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // const API_URL = `http://localhost:4000/api/gallery`;
-    const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/gallery`;
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+    const API_URL = `${backendUrl}/api/gallery`;
     const fetchImages = async () => {
       try {
         setLoading(true);
@@ -21,7 +21,8 @@ const Gallery = () => {
           );
         }
         const data = await response.json();
-        const formattedData = data.data.slice().reverse().map((item) => ({
+        const galleryList = Array.isArray(data) ? data : data.data || [];
+        const formattedData = galleryList.slice().reverse().map((item) => ({
           id: item._id,
           url: item.imageUrl,
         }));

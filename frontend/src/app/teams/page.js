@@ -10,40 +10,35 @@ const teamimg = "/img(t).svg"; // fallback image
 const dkrout = "/team/dkrout.webp";
 const sridhar = "/team/sridhar.webp";
 // Secretaries
-const sec = "/team/jp.webp";
-const jsec1 = "/team/shruti.webp";
-const jsec2 = "/team/ankit.webp";
+const sec = "/team/Abhay Pratap Singh.webp";
+const jsec1 = "/team/Pratyusha Satapathy.webp";
+const jsec2 = "/team/SnehalSubudhi.webp";
 // Leads
-const akash = "/team/akash.webp";
-const swaroop = "/team/swaroop.webp";
-const gashish = "/team/ganta_ashish.webp";
-const satyajit = "/team/satyajit.webp";
-// Members
-const abhayPratapSingh = "/team/AbhayPratapSingh.webp";
-const abhijeetRaj = "/team/AbhijeetRaj.webp";
-const ashisKumarSarkar = "/team/AshisKumarSarkar.webp";
-const atulKumar = "/team/AtulKumar.webp";
-const ayushKumar = "/team/AyushKumar.webp";
-const debiPrasadSahoo = "/team/DebiPrasadSahoo.webp";
-const eklavyaAnandSingh = "/team/EklavyaAnandSingh.webp";
-const harshYadav = "/team/HarshYadav.webp";
-const louhanRout = "/team/LouhanRout.webp";
-const manishaMohanty = "/team/ManishaMohanty.webp";
-const nimishBothe = "/team/NimishBothe.webp";
-const nirmalKumarPatra = "/team/NirmalKumarPatra.webp";
-const ommPrakashSahoo = "/team/OmmPrakashSahoo.webp";
-const piyushPriyaranjan = "/team/PiyushPriyaranjan.webp";
-const pratyushaSathapathy = "/team/PratyushaSatapathy.webp";
-const rathikrindSaathwik = "/team/RathikrindaSaathwik.webp";
+const sambhuPrasadVerma = "/team/sambhu.webp";
+const achyutShrimate = "/team/ac.webp";
+const ayushGupta = "/team/Ayush Gupta.webp";
 const rishalSwain = "/team/RishalSwain.webp";
-const rudraPrasadMishra = "/team/RudraPrasadMishra.webp";
-const sipraSwagatika = "/team/SipraSwagatika.webp";
-const snehalSubudhi = "/team/SnehalSubudhi.webp";
-const sundramKumar = "/team/SundramKumar.webp";
-const sambhu = "/team/sambhu.webp";
-const ac = "/team/ac.webp";
-const swayam = "/team/swayam.webp";
-const prateekshya = "/team/prateekshya.webp";
+const prateekshyaSenapati = "/team/prateekshya.webp";
+const swayamPragyanMallick = "/team/swayam.webp";
+const omPrakashSahu = "/team/OmmPrakashSahoo.webp";
+const harshYadav = "/team/Harsh Yadav.webp";
+// Members
+const adityaMaurya = "/team/Aditya Maurya.webp";
+const asishAsok = "/team/Asish Asok.webp";
+const ayushKumarRout = "/team/Ayush Kumar Rout.webp";
+const pawanSharma = "/team/Pawan Sharma.webp";
+const prakash = "/team/Prakash.webp";
+const pratyush = "/team/Pratyush.webp";
+const preyam = "/team/Preyam.webp";
+const sahilSameep = "/team/SAHIL SAMEEP.webp";
+const saiShrutiJoshi = "/team/Sai Shruti Joshi.webp";
+const sajid = "/team/Sajid.webp";
+const satyamSubhamMohanty = "/team/Satyam Subham Mohanty.webp";
+const shresthGarg = "/team/Shresth Garg.webp";
+const smriti = "/team/Smriti.webp";
+const suhanChoudhary = "/team/Suhan Choudhary.webp";
+const sumanRoy = "/team/Suman Roy.webp";
+const yubrajSeth = "/team/yubraj seth.webp";
 
 // Team data divided into sections
 const teamData = {
@@ -64,146 +59,43 @@ const teamData = {
     },
   ],
   secretaries: [
-    { id: "4", name: "JAGADESWAR PATI", role: "SECRETARY", image: sec },
-    { id: "5", name: "SHRUTI PATRO", role: "JOINT-SECRETARY", image: jsec1 },
+    { id: "3", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
+    { id: "4", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
     {
-      id: "6",
-      name: "ANKIT KUMAR MUDULI",
+      id: "5",
+      name: "SNEHAL KUMAR SUBUDHI",
       role: "JOINT-SECRETARY",
       image: jsec2,
     },
   ],
   leads: [
-    {
-      id: "7",
-      name: "AKASH",
-      role: "MARKETING AND SPONSORSHIP",
-      image: akash,
-      about: "Pixel perfect.",
-    },
-    {
-      id: "8",
-      name: "SWAROOP",
-      role: "TECH",
-      image: swaroop,
-      about: "Loves models.",
-    },
-    {
-      id: "9",
-      name: "ASHISH",
-      role: "MEDIA ",
-      image: gashish,
-      about: "Query queen.",
-    },
-    {
-      id: "10",
-      name: "SATYAJIT",
-      role: "GRAPHICS",
-      image: satyajit,
-      about: "Does it all.",
-    },
+    { id: "6", name: "SAMBHU PRASAD VERMA", role: "TECHNICAL LEAD", image: sambhuPrasadVerma },
+    { id: "7", name: "ACHYUT SHRIMATE", role: "TECHNICAL LEAD", image: achyutShrimate },
+    { id: "8", name: "AYUSH GUPTA", role: "TREASURER", image: ayushGupta },
+    { id: "9", name: "RISHAL SWAIN", role: "CONTENT AND RESEARCH LEAD", image: rishalSwain },
+    { id: "10", name: "PRATEEKSHYA SENAPATI", role: "SPONSORSHIP LEAD", image: prateekshyaSenapati },
+    { id: "11", name: "RANJANI MARAPPU", role: "MARKETING AND OUTREACH LEAD", image: null },
+    { id: "12", name: "SWAYAM PRAGYAN MALLICK", role: "GRAPHICS LEAD", image: swayamPragyanMallick },
+    { id: "13", name: "OM PRAKASH SAHU", role: "MANAGEMENT LEAD", image: omPrakashSahu },
+    { id: "14", name: "HARSH YADAV", role: "MANAGEMENT LEAD", image: harshYadav },
   ],
   members: [
-    {
-      id: "11",
-      name: "ABHAY PRATAP SINGH",
-      role: "MARKETING AND OUTREACH",
-      image: abhayPratapSingh,
-    },
-    {
-      id: "12",
-      name: "ABHIJEET RAJ",
-      role: "RESEARCH AND CONTENT",
-      image: abhijeetRaj,
-    },
-    {
-      id: "14",
-      name: "ASHIS KUMAR SARKAR",
-      role: "TECH",
-      image: ashisKumarSarkar,
-    },
-    { id: "15", name: "ATUL KUMAR", role: "TECH", image: atulKumar },
-    {
-      id: "16",
-      name: "AYUSH KUMAR",
-      role: "RESEARCH AND CONTENT",
-      image: ayushKumar,
-    },
-    {
-      id: "17",
-      name: "DEBI PRASAD SAHOO",
-      role: "RESEARCH AND CONTENT",
-      image: debiPrasadSahoo,
-    },
-    {
-      id: "18",
-      name: "EKLAVYA ANAND SINGH",
-      role: "RESEARCH AND CONTENT",
-      image: eklavyaAnandSingh,
-    },
-    { id: "19", name: "HARSH YADAV", role: "TECH", image: harshYadav },
-    { id: "20", name: "LOUHAN ROUT", role: "TECH", image: louhanRout },
-    {
-      id: "21",
-      name: "MANISHA MOHANTY",
-      role: "MEDIA AND GRAPHICS",
-      image: manishaMohanty,
-    },
-    { id: "22", name: "NIMISH BOTHE", role: "TECH", image: nimishBothe },
-    {
-      id: "23",
-      name: "NIRMAL KUMAR PATRA",
-      role: "TECH",
-      image: nirmalKumarPatra,
-    },
-    {
-      id: "24",
-      name: "OMM PRAKASH SAHOO",
-      role: "TECH",
-      image: ommPrakashSahoo,
-    },
-    {
-      id: "25",
-      name: "PIYUSH PRIYARANJAN",
-      role: "TECH",
-      image: piyushPriyaranjan,
-    },
-    {
-      id: "26",
-      name: "PRATYUSHA SATAPATHY",
-      role: "TECH",
-      image: pratyushaSathapathy,
-    },
-    {
-      id: "27",
-      name: "RATHIKRIND SAATHWIK",
-      role: "MEDIA AND GRAPHICS",
-      image: rathikrindSaathwik,
-    },
-    { id: "28", name: "RISHAL SWAIN", role: "TECH", image: rishalSwain },
-    {
-      id: "29",
-      name: "RUDRA PRASAD MISHRA",
-      role: "TECH",
-      image: rudraPrasadMishra,
-    },
-    { id: "30", name: "SIPRA SWAGATIKA", role: "TECH", image: sipraSwagatika },
-    { id: "31", name: "SNEHAL SUBUDHI", role: "TECH", image: snehalSubudhi },
-    { id: "33", name: "SUNDRAM KUMAR", role: "TECH", image: sundramKumar },
-    { id: "34", name: "SAMBHU PRASAD VERMA", role: "TECH", image: sambhu },
-    {
-      id: "35",
-      name: "PRATEEKSHYA SENAPATI",
-      role: "TECH",
-      image: prateekshya,
-    },
-    { id: "36", name: "ACHYUTA SHRIMATE", role: "TECH", image: ac },
-    {
-      id: "37",
-      name: "SWAYAM PRAGNYA MALLICK",
-      role: "MEDIA AND GRAPHICS",
-      image: swayam,
-    },
+    { id: "15", name: "ADITYA MAURYA", role: "MEMBER", image: adityaMaurya },
+    { id: "16", name: "ASISH ASOK", role: "MEMBER", image: asishAsok },
+    { id: "17", name: "AYUSH KUMAR ROUT", role: "MEMBER", image: ayushKumarRout },
+    { id: "18", name: "PAWAN SHARMA", role: "MEMBER", image: pawanSharma },
+    { id: "19", name: "PRAKASH", role: "MEMBER", image: prakash },
+    { id: "20", name: "PRATYUSH", role: "MEMBER", image: pratyush },
+    { id: "21", name: "PREYAM", role: "MEMBER", image: preyam },
+    { id: "22", name: "SAHIL SAMEEP", role: "MEMBER", image: sahilSameep },
+    { id: "23", name: "SAI SHRUTI JOSHI", role: "MEMBER", image: saiShrutiJoshi },
+    { id: "24", name: "SAJID", role: "MEMBER", image: sajid },
+    { id: "25", name: "SATYAM SUBHAM MOHANTY", role: "MEMBER", image: satyamSubhamMohanty },
+    { id: "26", name: "SHRESTH GARG", role: "MEMBER", image: shresthGarg },
+    { id: "27", name: "SMRITI", role: "MEMBER", image: smriti },
+    { id: "28", name: "SUHAN CHOUDHARY", role: "MEMBER", image: suhanChoudhary },
+    { id: "29", name: "SUMAN ROY", role: "MEMBER", image: sumanRoy },
+    { id: "30", name: "YUBRAJ SETH", role: "MEMBER", image: yubrajSeth },
   ],
 };
 
@@ -250,7 +142,7 @@ function TeamMember({ member }) {
         {member.image && (
           <img
             src={member.image}
-            className="w-[95%] h-[95%] absolute top-[0.25rem] left-[0.35rem] rounded-full object-cover"
+            className="w-[95%] h-[95%] absolute top-[0.25rem] left-[0.35rem] rounded-full object-cover object-top"
             alt={member.name}
           />
         )}
@@ -286,27 +178,21 @@ function TeamSection({ title, members }) {
 }
 
 function TeamSection2({ title, members }) {
+  const [orderedMembers, setOrderedMembers] = useState(members);
+
+  useEffect(() => {
+    setOrderedMembers([...members].sort(() => 0.5 - Math.random()));
+  }, [members]);
+
   return (
-    // <div className="w-full mb-12">
-    //   <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 border-b border-gray-600 pb-2 text-center sm:text-left">
-    //     {title}
-    //   </h2>
-    //   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 w-full">
-    //     {members.map((member) => (
-    //       <TeamMember key={member.id} member={member} />
-    //     ))}
-    //   </div>
-    // </div>
     <div className="w-full mb-12">
       <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 border-b border-gray-600 pb-2 text-center sm:text-left">
         {title}
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 w-full">
-        {[...members]
-          .sort(() => 0.5 - Math.random())
-          .map((member) => (
-            <TeamMember key={member.id} member={member} />
-          ))}
+        {orderedMembers.map((member) => (
+          <TeamMember key={member.id} member={member} />
+        ))}
       </div>
     </div>
   );

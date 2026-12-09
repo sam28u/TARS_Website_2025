@@ -2,17 +2,17 @@ import React from "react";
 
 // Image paths are already correctly formatted for the Next.js `public` directory
 const teamimg = '/img(t).svg';
-const sec = '/team/jp.webp';
-const jsec1 = '/team/shruti.webp';
-const jsec2 = '/team/ankit.webp';
+const sec = '/team/Abhay Pratap Singh.webp';
+const jsec1 = '/team/Pratyusha Satapathy.webp';
+const jsec2 = '/team/SnehalSubudhi.webp';
 
 const Team = () => {
   const secretaries = [
-    { id: "4", name: "JAGADESWAR PATI", role: "SECRETARY", image: sec },
-    { id: "5", name: "SHRUTI PATRO", role: "JOINT-SECRETARY", image: jsec1 },
+    { id: "3", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
+    { id: "4", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
     {
-      id: "6",
-      name: "ANKIT KUMAR MUDULI",
+      id: "5",
+      name: "SNEHAL KUMAR SUBUDHI",
       role: "JOINT-SECRETARY",
       image: jsec2,
     },
@@ -36,7 +36,7 @@ const Team = () => {
               <img src={teamimg} className="h-full w-full" alt="" />
               <img
                 src={i.image}
-                className="w-[95%] h-[95%] absolute top-[0.19rem] border-none left-[0.18rem] lg:left-[0.3rem] xl:left-[0.4rem] rounded-[100%]"
+                className="w-[95%] h-[95%] absolute top-[0.19rem] border-none left-[0.18rem] lg:left-[0.3rem] xl:left-[0.4rem] rounded-[100%] object-cover object-top"
                 alt={i.name}
               />
             </div>

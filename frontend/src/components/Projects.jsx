@@ -25,7 +25,8 @@ const Projects = () => {
   // --- New useEffect for data fetching ---
   useEffect(() => {
     // Assumes your API route is /api/projects based on your model name
-    const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/projects`;
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+    const API_URL = `${backendUrl}/api/projects`;
 
     const fetchProjects = async () => {
       try {
