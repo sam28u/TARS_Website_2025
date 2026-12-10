@@ -20,7 +20,7 @@ const merienda = Merienda({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://your-vercel-domain.vercel.app"), // Replace with your custom or Vercel domain
+  metadataBase: new URL("https://tars-iiitbbsr.vercel.app"),
   title: {
     default: "TARS IIIT-BBSR | The Automation and Robotics Society",
     template: "%s | TARS IIIT-BBSR",
@@ -36,6 +36,11 @@ export const metadata = {
     "Robotics and AI projects Odisha",
   ],
   authors: [{ name: "TARS IIIT-BBSR" }],
+  icons: {
+    icon: "/logo(lit).svg",
+    shortcut: "/logo(lit).svg",
+    apple: "/logo(lit).svg",
+  },
   alternates: {
     canonical: "/",
   },
@@ -47,7 +52,7 @@ export const metadata = {
     siteName: "TARS IIIT-BBSR",
     images: [
       {
-        url: "/logo(lit).svg", // Better: create a 1200x630 /og-image.png in public/
+        url: "/logo(lit).svg",
         width: 1200,
         height: 630,
         alt: "TARS IIIT-BBSR Logo",
@@ -93,6 +98,10 @@ export default function RootLayout({ children }) {
       className={`${kodeMono.variable} ${orbitron.variable} ${merienda.variable} font-sans`}
     >
       <body className="bg-black text-white bg-custom-dark-gradient-tars">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <main>{children}</main>
       </body>
     </html>
