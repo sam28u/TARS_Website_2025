@@ -33,17 +33,16 @@ const AnimatedSection = React.forwardRef(({ children }, ref) => {
       }
     );
 
-    const el = targetRef.current;
-    if (el) {
-      observer.observe(el);
+    if (targetRef.current) {
+      observer.observe(targetRef.current);
     }
 
     return () => {
-      if (el) {
-        observer.unobserve(el);
+      if (targetRef.current) {
+        observer.unobserve(targetRef.current);
       }
     };
-  }, []);
+  }, [targetRef]);
 
   return (
     <div

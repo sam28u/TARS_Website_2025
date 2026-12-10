@@ -178,7 +178,7 @@ function Footer({ refs }) {
 
               <div className="text-center text-xs px-2 leading-tight text-gray-300">
                 <div>
-                  ©2025 The Autonomous & Robotics Society IIIT Bhubaneswar.
+                  ©2025 The Automation & Robotics Society IIIT Bhubaneswar.
                 </div>
                 <div>None of the right reserved</div>
                 <div className="mt-1">
@@ -324,7 +324,7 @@ function Footer({ refs }) {
                     </Link>
                   </div>
                   <div className="text-center text-xs px-2 leading-tight">
-                    ©2025 The Autonomous & Robotics Society IIIT Bhubaneswar.
+                    ©2025 The Automation & Robotics Society IIIT Bhubaneswar.
                   </div>
                   <div className="text-center text-xs px-2 leading-tight">
                     None of the right reserved

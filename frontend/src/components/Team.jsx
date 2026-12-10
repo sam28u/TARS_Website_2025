@@ -8,10 +8,10 @@ const jsec2 = '/team/SnehalSubudhi.webp';
 
 const Team = () => {
   const secretaries = [
-    { id: "3", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
-    { id: "4", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
+    { id: "4", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
+    { id: "5", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
     {
-      id: "5",
+      id: "6",
       name: "SNEHAL KUMAR SUBUDHI",
       role: "JOINT-SECRETARY",
       image: jsec2,
@@ -32,7 +32,7 @@ const Team = () => {
             className="flex flex-col items-center w-[40%] sm:w-[30%] md:w-auto"
           >
             {/* Circle Image */}
-            <div className="w-[14vw] h-[14vw] relative sm:w-[18vw] sm:h-[18vw] md:w-[12vw] md:h-[12vw] max-w-[12rem] max-h-[12rem] mb-4">
+            <div className="w-[14vw] h-[14vw] relative translate-y-3 sm:w-[18vw] sm:h-[18vw] md:w-[12vw] md:h-[12vw] max-w-[12rem] max-h-[12rem] mb-4">
               <img src={teamimg} className="h-full w-full" alt="" />
               <img
                 src={i.image}

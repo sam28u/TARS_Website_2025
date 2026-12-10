@@ -9,72 +9,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
-const defaultProjects = [
-  {
-    id: "local-1",
-    title: "Quadcopter Drone",
-    desc: "Custom-built carbon-frame quadcopter paired with a FlySky transmitter for stable flight control and aerial testing.",
-    img: "/Projects/Drone.webp",
-    orientation: "landscape",
-  },
-  {
-    id: "local-2",
-    title: "CubeSat Prototype",
-    desc: "Miniaturized CubeSat model with solar panels, onboard sensors, and a real-time ground-station telemetry dashboard.",
-    img: "/Projects/satellite.webp",
-    orientation: "landscape",
-  },
-  {
-    id: "local-3",
-    title: "Sakha",
-    desc: "Interactive humanoid companion robot featuring expressive LED facial animations, voice output, and mobile control.",
-    img: "/Projects/Sakha.webp",
-    orientation: "landscape",
-  },
-  {
-    id: "local-4",
-    title: "Robotic Hand",
-    desc: "Multi-finger servo-actuated robotic hand driven by a microcontroller for precise tendon-based finger articulation.",
-    img: "/Projects/Robo arm.webp",
-    orientation: "landscape",
-  },
-  {
-    id: "local-5",
-    title: "RC Plane",
-    desc: "Lightweight fixed-wing foam RC aircraft engineered for aerodynamic lift, stability, and manual radio control.",
-    img: "/Projects/RC Plane.webp",
-    orientation: "landscape",
-  },
-  {
-    id: "local-6",
-    title: "Robo Soccer Bot",
-    desc: "High-torque wheeled robotics platforms built for ramp climbing and fast-paced Robo Soccer arena matches.",
-    img: "/Projects/Robo Soccer Bot.webp",
-    orientation: "landscape",
-  },
-  {
-    id: "local-7",
-    title: "Tracked Rover",
-    desc: "All-terrain tank-track rover powered by an ESP32 and L298N motor driver with a custom high-capacity battery pack.",
-    img: "/Projects/Tracked Rover.webp",
-    orientation: "portrait",
-  },
-  {
-    id: "local-8",
-    title: "Smart Home Automation",
-    desc: "IoT-enabled switchboard integrating automated MCB control, temperature/humidity (DHT11), and gas sensing.",
-    img: "/Projects/Smart Home Automation.webp",
-    orientation: "portrait",
-  },
-  {
-    id: "local-9",
-    title: "Combat Bot",
-    desc: "Armored wedge-chassis combat bot designed for arena durability, pushing power, and agile maneuvering.",
-    img: "/Projects/Combat Bot.webp",
-    orientation: "portrait",
-  },
-];
-
+// --- Removed all hardcoded image imports (Agriculture, sandrover, etc.) ---
+// --- Removed hardcoded 'cards' array ---
 const Projects = () => {
   const [api, setApi] = useState()
   const [isUserInteracting, setIsUserInteracting] = useState(false)
@@ -82,33 +18,41 @@ const Projects = () => {
   const [count, setCount] = useState(0)
 
   // --- State for data fetching ---
-  const [cards, setCards] = useState(defaultProjects);
-  const [loading, setLoading] = useState(false);
+  const [cards, setCards] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // --- Fetch from backend when available, fall back to local projects ---
+  // --- New useEffect for data fetching ---
   useEffect(() => {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
+    const backendUrl =
+      process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
     const API_URL = `${backendUrl}/api/projects`;
 
     const fetchProjects = async () => {
       try {
+        setLoading(true);
         const response = await fetch(API_URL);
-        if (!response.ok) return;
+        if (!response.ok) {
+          throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
+        }
         const data = await response.json();
 
+        // Handle if API returns an object { data: [...] } or just [...]
         const projectList = Array.isArray(data) ? data : data.data || [];
-        if (projectList.length > 0) {
-          const formattedData = projectList.map((item) => ({
-            id: item._id,
-            title: item.title,
-            desc: item.description,
-            img: item.imageUrl,
-            orientation: "landscape",
-          }));
-          setCards(formattedData);
-        }
-      } catch {
-        // Keep defaultProjects when backend is offline
+
+        // Map backend fields (Project model) to frontend fields (component needs)
+        const formattedData = projectList.map((item) => ({
+          id: item._id,             // Map _id to id
+          title: item.title,
+          desc: item.description,   // Map description to desc
+          img: item.imageUrl        // Map imageUrl to img
+        }));
+
+        setCards(formattedData);
+        setError(null);
+      } catch (err) {
+        console.error("Error fetching projects:", err);
+        setError(err.message);
       } finally {
         setLoading(false);
       }
@@ -191,15 +135,21 @@ const Projects = () => {
           <h1 className='text-[6vw] sm:text-[3rem] md:text-[1.5rem] xl:text-[2.5rem] pr-[0rem] md:pr-[0rem] text-[#CAB5FF]'>Projects</h1>
         </div>
 
-        {/* --- Loading state --- */}
+        {/* --- Loading and Error handling --- */}
         {loading && (
           <div className="flex justify-center items-center h-40">
             <p className="text-white text-lg">Loading projects...</p>
           </div>
         )}
 
-        {/* --- Render carousel when data is ready --- */}
-        {!loading && (
+        {error && (
+          <div className="flex justify-center items-center h-40">
+            <p className="text-red-500 text-lg">Error: {error}</p>
+          </div>
+        )}
+
+        {/* --- Render carousel only when data is ready --- */}
+        {!loading && !error && (
           <Carousel
             setApi={setApi}
             className="w-full"
@@ -211,34 +161,21 @@ const Projects = () => {
             onMouseLeave={() => setIsUserInteracting(false)}
           >
             <CarouselContent className="gap-4 my-[0vw] md:my-[0.5rem] lg:my-[0.5rem] 2xl:my-[1.2rem]">
+              {/* This map now uses the 'cards' state */}
               {cards.map((card) => (
                 <CarouselItem key={card.id} className="relative flex justify-center">
                   <div className="w-full flex flex-col pl-[1rem] sm:pl-[0rem] md:gap-[1rem] my-[1vw] sm:my-[1rem] md:my-[1rem] lg:my-[2rem] xl:my-[3rem] 2xl:my-[4rem] items-center md:flex-row lg:gap-[1.5rem] justify-center xl:pl-[1rem] xl:gap-[3rem]">
-                    <div className="w-full md:w-[12rem] lg:w-[17rem] xl:w-[21rem] 2xl:w-[25rem] aspect-[4/3] relative overflow-hidden rounded-2xl shadow-md bg-black/50 border border-white/10 shrink-0">
-                      {card.orientation === "portrait" && (
-                        <img
-                          src={card.img}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-45"
-                        />
-                      )}
-                      <img
-                        src={card.img}
-                        alt={card.title}
-                        className={`relative w-full h-full ${
-                          card.orientation === "portrait"
-                            ? "object-contain"
-                            : "object-cover object-center"
-                        }`}
-                      />
-                    </div>
-                    <div className='h-full md:pt-[1rem] flex-1 text-center md:text-left'>
+                    <img
+                      src={card.img} // From item.imageUrl
+                      alt={card.title}
+                      className=" w-[100%] md:w-[12rem] aspect-4/3 lg:w-[17rem] xl:w-[21rem] 2xl:w-[25rem] object-cover object-top rounded-2xl shadow-md"
+                    />
+                    <div className='h-full md:pt-[1rem]'>
                       <h1 className="text-[5vw] my-[2.5vw] sm:text-[2rem] sm:my-[1rem] md:text-sm lg:text-base xl:text-lg 2xl:text-xl font-semibold">
-                        {card.title}
+                        {card.title} {/* From item.title */}
                       </h1>
                       <h3 className="text-[3vw] sm:text-[1rem] md:text-[0.6rem] md:mt-[0.7rem] lg:text-sm xl:text-base 2xl:text-lg text-gray-300">
-                        {card.desc}
+                        {card.desc} {/* From item.description */}
                       </h3>
                     </div>
                   </div>

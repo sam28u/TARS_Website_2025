@@ -166,7 +166,7 @@ function Landing({ refs }) {
               opacity-0 animate-slideUp animation-delay-900
             "
           >
-            The Automatic &
+            The Automation &
             <br />
             Robotic Society
           </p>
@@ -181,7 +181,7 @@ function Landing({ refs }) {
             opacity-0 animate-slideUp animation-delay-1600
           "
           >
-            We are the autonomous and robotics society of IIIT Bhubaneswar.Here
+            We are the automation and robotics society of IIIT Bhubaneswar.Here
             we do some crazy stuff .
           </p>
           {/*Third-line*/}
