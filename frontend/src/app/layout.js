@@ -20,18 +20,70 @@ const merienda = Merienda({
 });
 
 export const metadata = {
-  title: "TARS IIIT-BBSR",
+  metadataBase: new URL("https://your-vercel-domain.vercel.app"), // Replace with your custom or Vercel domain
+  title: {
+    default: "TARS IIIT-BBSR | The Automation and Robotics Society",
+    template: "%s | TARS IIIT-BBSR",
+  },
   description:
-    "TARS IIIT-BBSR - The Autonomous and Robotic Society of IIIT, BBSR",
-  icons: {
-    icon: "/logo(lit).svg",      // Path relative to frontend/public/
-    shortcut: "/logo(lit).svg",
-    apple: "/logo(lit).svg",     // Optional: use a .png here if you want iOS home screen support
+    "Official website of TARS (The Automation and Robotics Society) at IIIT Bhubaneswar. Explore robotics projects, AI research, workshops, events, and our student team.",
+  keywords: [
+    "TARS IIIT Bhubaneswar",
+    "TARS IIIT-BBSR",
+    "Robotics Society IIIT Bhubaneswar",
+    "Automation and Robotics IIIT BBSR",
+    "IIIT Bhubaneswar technical societies",
+    "Robotics and AI projects Odisha",
+  ],
+  authors: [{ name: "TARS IIIT-BBSR" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "TARS IIIT-BBSR | The Automation and Robotics Society",
+    description:
+      "Explore robotics builds, AI projects, events, and the team behind TARS at IIIT Bhubaneswar.",
+    url: "https://tars-iiitbbsr.vercel.app",
+    siteName: "TARS IIIT-BBSR",
+    images: [
+      {
+        url: "/logo(lit).svg", // Better: create a 1200x630 /og-image.png in public/
+        width: 1200,
+        height: 630,
+        alt: "TARS IIIT-BBSR Logo",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TARS IIIT-BBSR | The Automation and Robotics Society",
+    description:
+      "Official portal of The Automation and Robotics Society, IIIT Bhubaneswar.",
+    images: ["/logo(lit).svg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport = {
   themeColor: "#1E0E43",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "TARS - The Automation and Robotics Society, IIIT Bhubaneswar",
+  alternateName: "TARS IIIT-BBSR",
+  url: "https://tars-iiitbbsr.vercel.app",
+  logo: "https://tars-iiitbbsr.vercel.app/logo(lit).svg",
+  parentOrganization: {
+    "@type": "CollegeOrUniversity",
+    name: "International Institute of Information Technology, Bhubaneswar",
+  },
 };
 
 export default function RootLayout({ children }) {
