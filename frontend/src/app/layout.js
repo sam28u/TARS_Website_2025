@@ -1,51 +1,45 @@
 import "./globals.css";
-import { Kode_Mono, Orbitron, Merienda } from "next/font/google"; // Import all three custom fonts
+import { Kode_Mono, Orbitron, Merienda } from "next/font/google";
 
-// Define the fonts, making them available throughout the application via CSS variables
 const kodeMono = Kode_Mono({
   subsets: ["latin"],
-  variable: "--font-kode-mono", // Use this variable in your CSS (e.g., font-family: var(--font-kode-mono))
+  variable: "--font-kode-mono",
   display: "swap",
 });
 
 const orbitron = Orbitron({
   subsets: ["latin"],
-  variable: "--font-orbitron", // Use this variable in your CSS
+  variable: "--font-orbitron",
   display: "swap",
 });
 
 const merienda = Merienda({
-  // Added the Merienda font
   subsets: ["latin"],
-  variable: "--font-merienda", // New font variable
+  variable: "--font-merienda",
   display: "swap",
 });
 
-// STEP 1: METADATA (from index.html)
-// Next.js handles <title> and <meta> tags using this export
 export const metadata = {
-  title: "TARS Website",
+  title: "TARS IIIT-BBSR",
   description:
-    "TARS Website - A futuristic UI for showcasing your team and projects.",
+    "TARS IIIT-BBSR - The Autonomous and Robotic Society of IIIT, BBSR",
+  icons: {
+    icon: "/logo(lit).svg",      // Path relative to frontend/public/
+    shortcut: "/logo(lit).svg",
+    apple: "/logo(lit).svg",     // Optional: use a .png here if you want iOS home screen support
+  },
 };
 
 export const viewport = {
   themeColor: "#1E0E43",
 };
 
-// STEP 2: ROOT LAYOUT (replaces index.html and main.jsx structure)
 export default function RootLayout({ children }) {
-  // Apply font variables to the <html> tag so they are globally available.
   return (
     <html
       lang="en"
-      className={`${kodeMono.variable} ${orbitron.variable} ${merienda.variable} font-sans`} // Included Merienda variable
+      className={`${kodeMono.variable} ${orbitron.variable} ${merienda.variable} font-sans`}
     >
-      <head>
-        {/* Next.js manages most meta tags, but we explicitly add the theme color */}
-        <meta name="theme-color" content="#1E0E43" />
-      </head>
-      {/* STEP 3: APPLY GLOBAL STYLES (from App.jsx and index.html body) */}
       <body className="bg-black text-white bg-custom-dark-gradient-tars">
         <main>{children}</main>
       </body>
