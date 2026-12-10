@@ -3,7 +3,7 @@ const teamimg = '/img(t).svg'; // fallback image
 import Link from 'next/link';
 // authorities
 const dkrout = '/team/dkrout.webp'
-const sridhar = '/team/sridhar.webp'
+const akd = '/team/arunkumardasari.webp'
 // secretaries
 const sec = '/team/Abhay Pratap Singh.webp'
 const jsec1 = '/team/Pratyusha Satapathy.webp'
@@ -11,8 +11,8 @@ const jsec2 = '/team/SnehalSubudhi.webp'
 // Team data divided into sections
 const teamData = {
   authorities: [
-    { id: "1", name: "DEEPAK KUMAR ROUT", role: "MENTOR", image: dkrout, about: "UI/UX lover." },
-    { id: "2", name: "VENKATA SRIDHAR THATIPARTHI", role: "MENTOR", image: sridhar, about: "Deployment pro." },
+    { id: "1", name: "Dr. Deepak Kumar Rout", role: "MENTOR", image: dkrout, about: "mentor" },
+    { id: "2", name: "Dr. Dasari Arun Kumar", role: "MENTOR", image: akd, about: "mentor" },
   ],
   secretaries: [
     { id: "4", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
