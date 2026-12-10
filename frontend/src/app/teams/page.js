@@ -8,7 +8,7 @@ const teamimg = "/img(t).svg"; // fallback image
 
 // Authorities
 const dkrout = "/team/dkrout.webp";
-const sridhar = "/team/sridhar.webp";
+const akd = "/team/arunkumardasari.webp";
 // Secretaries
 const sec = "/team/Abhay Pratap Singh.webp";
 const jsec1 = "/team/Pratyusha Satapathy.webp";
@@ -28,22 +28,27 @@ const teamData = {
   authorities: [
     {
       id: "1",
-      name: "DEEPAK KUMAR ROUT",
+      name: "Dr. Deepak Kumar Rout",
       role: "MENTOR",
       image: dkrout,
-      about: "UI/UX lover.",
+      about: "mentor",
     },
     {
       id: "2",
-      name: "VENKATA SRIDHAR THATIPARTHI",
+      name: "Dr. Dasari Arun Kumar",
       role: "MENTOR",
-      image: sridhar,
-      about: "Deployment pro.",
+      image: akd,
+      about: "mentor",
     },
   ],
   secretaries: [
     { id: "4", name: "ABHAY PRATAP SINGH", role: "SECRETARY", image: sec },
-    { id: "5", name: "PRATYUSHA SATAPATHY", role: "JOINT-SECRETARY", image: jsec1 },
+    {
+      id: "5",
+      name: "PRATYUSHA SATAPATHY",
+      role: "JOINT-SECRETARY",
+      image: jsec1,
+    },
     {
       id: "6",
       name: "SNEHAL KUMAR SUBUDHI",
@@ -52,34 +57,129 @@ const teamData = {
     },
   ],
   leads: [
-    { id: "7", name: "SAMBHU PRASAD VERMA", role: "TECHNICAL LEAD", image: sambhu },
-    { id: "8", name: "ACHYUT SHRIMATE", role: "TECHNICAL LEAD", image: ac },
+    {
+      id: "7",
+      name: "SAMBHU PRASAD VERMA",
+      role: "TECHNICAL LEAD",
+      image: sambhu,
+    },
+    { id: "8", name: "ACHYUTA SHRIMATE", role: "TECHNICAL LEAD", image: ac },
     { id: "9", name: "AYUSH GUPTA", role: "TREASURER", image: ayushGupta },
-    { id: "10", name: "RISHAL SWAIN", role: "CONTENT AND RESEARCH LEAD", image: rishal },
-    { id: "11", name: "PRATEEKSHYA SENAPATI", role: "SPONSORSHIP LEAD", image: prateekshya },
-    { id: "12", name: "RANJANI MARAPPU", role: "MARKETING AND OUTREACH LEAD", image: ranjani },
-    { id: "13", name: "SWAYAM PRAGYAN MALLICK", role: "GRAPHICS LEAD", image: swayam },
-    { id: "14", name: "OM PRAKASH SAHU", role: "MANAGEMENT LEAD", image: omPrakash },
-    { id: "15", name: "HARSH YADAV", role: "MANAGEMENT LEAD", image: harshYadav },
+    {
+      id: "10",
+      name: "RISHAL SWAIN",
+      role: "CONTENT AND RESEARCH LEAD",
+      image: rishal,
+    },
+    {
+      id: "11",
+      name: "PRATEEKSHYA SENAPATI",
+      role: "SPONSORSHIP LEAD",
+      image: prateekshya,
+    },
+    {
+      id: "12",
+      name: "RANJANI MARAPPU",
+      role: "MARKETING AND OUTREACH LEAD",
+      image: ranjani,
+    },
+    {
+      id: "13",
+      name: "SWAYAM PRAGYAN MALLICK",
+      role: "GRAPHICS LEAD",
+      image: swayam,
+    },
+    {
+      id: "14",
+      name: "OM PRAKASH SAHU",
+      role: "MANAGEMENT LEAD",
+      image: omPrakash,
+    },
+    {
+      id: "15",
+      name: "HARSH YADAV",
+      role: "MANAGEMENT LEAD",
+      image: harshYadav,
+    },
   ],
   members: [
-    { id: "1", name: "ADITYA MAURYA", role: "MEMBER", image: "/team/Aditya Maurya.webp" },
-    { id: "2", name: "ASHISH SINGH", role: "MEMBER", image: "/team/Ashish Singh.webp" },
-    { id: "3", name: "AYUSH KUMAR ROUT", role: "MEMBER", image: "/team/Ayush Kumar Rout.webp" },
-    { id: "4", name: "PAWAN SHARMA", role: "MEMBER", image: "/team/Pawan Sharma.webp" },
+    {
+      id: "1",
+      name: "ADITYA MAURYA",
+      role: "MEMBER",
+      image: "/team/Aditya Maurya.webp",
+    },
+    {
+      id: "2",
+      name: "ASHISH SINGH",
+      role: "MEMBER",
+      image: "/team/Ashish Singh.webp",
+    },
+    {
+      id: "3",
+      name: "AYUSH KUMAR ROUT",
+      role: "MEMBER",
+      image: "/team/Ayush Kumar Rout.webp",
+    },
+    {
+      id: "4",
+      name: "PAWAN SHARMA",
+      role: "MEMBER",
+      image: "/team/Pawan Sharma.webp",
+    },
     { id: "5", name: "PRAKASH", role: "MEMBER", image: "/team/Prakash.webp" },
     { id: "6", name: "PRATYUSH", role: "MEMBER", image: "/team/Pratyush.webp" },
     { id: "7", name: "PREYAM", role: "MEMBER", image: "/team/Preyam.webp" },
-    { id: "8", name: "SAHIL SAMEEP", role: "MEMBER", image: "/team/SAHIL SAMEEP.webp" },
-    { id: "9", name: "SAI SHRUTI JOSHI", role: "MEMBER", image: "/team/Sai Shruti Joshi.webp" },
+    {
+      id: "8",
+      name: "SAHIL SAMEEP",
+      role: "MEMBER",
+      image: "/team/SAHIL SAMEEP.webp",
+    },
+    {
+      id: "9",
+      name: "SAI SHRUTI JOSHI",
+      role: "MEMBER",
+      image: "/team/Sai Shruti Joshi.webp",
+    },
     { id: "10", name: "SAJID", role: "MEMBER", image: "/team/Sajid.webp" },
-    { id: "11", name: "SATYAM SUBHAM MOHANTY", role: "MEMBER", image: "/team/Satyam Subham Mohanty.webp" },
-    { id: "12", name: "SHRESTH GARG", role: "MEMBER", image: "/team/Shresth Garg.webp" },
+    {
+      id: "11",
+      name: "SATYAM SUBHAM MOHANTY",
+      role: "MEMBER",
+      image: "/team/Satyam Subham Mohanty.webp",
+    },
+    {
+      id: "12",
+      name: "SHRESTH GARG",
+      role: "MEMBER",
+      image: "/team/Shresth Garg.webp",
+    },
     { id: "13", name: "SMRITI", role: "MEMBER", image: "/team/Smriti.webp" },
-    { id: "14", name: "SUHAN CHOUDHARY", role: "MEMBER", image: "/team/Suhan Choudhary.webp" },
-    { id: "15", name: "SUMAN ROY", role: "MEMBER", image: "/team/Suman Roy.webp" },
-    { id: "16", name: "YUBRAJ SETH", role: "MEMBER", image: "/team/yubraj seth.webp" },
-    { id: "17", name: "OJAS RAJ", role: "MEMBER", image: "/team/Ojas Raj.webp" },
+    {
+      id: "14",
+      name: "SUHAN CHOUDHARY",
+      role: "MEMBER",
+      image: "/team/Suhan Choudhary.webp",
+    },
+    {
+      id: "15",
+      name: "SUMAN ROY",
+      role: "MEMBER",
+      image: "/team/Suman Roy.webp",
+    },
+    {
+      id: "16",
+      name: "YUBRAJ SETH",
+      role: "MEMBER",
+      image: "/team/yubraj seth.webp",
+    },
+    {
+      id: "17",
+      name: "OJAS RAJ",
+      role: "MEMBER",
+      image: "/team/Ojas Raj.webp",
+    },
   ],
 };
 
@@ -96,7 +196,7 @@ function TeamMember({ member }) {
           observer.unobserve(ref.current);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     let currentRef = ref.current;
