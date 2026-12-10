@@ -257,7 +257,7 @@
     #cab5ff 55%,
     #cab5ff 100%
   );
-  background-size: 200% 100%;
+  background-size: 200% 200%;
   animation: shimmer 3s infinite linear;
   color: transparent;
   -webkit-background-clip: text;
